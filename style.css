@@ -116,6 +116,21 @@ figure img,.lernwoerter img,.probe img,.eltern img{border:1px solid var(--rand);
 .spalten{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:0 clamp(32px,6vw,88px);margin-top:16px;border-top:1px solid var(--rand)}
 .spalten h2{margin-top:2rem}
 
+/* Schuino testen: Überschrift links, Inhalt rechts */
+.testen .einstieg{font-size:1.2rem;max-width:40em;margin:24px 0 clamp(32px,4vw,56px)}
+.testen section{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,2fr);gap:20px clamp(32px,6vw,88px);padding:clamp(32px,4vw,56px) 0;border-top:1px solid var(--rand)}
+.testen h2{margin:0}
+.testen section>div>:first-child,.testen .zeilen{margin-top:0}
+.testen section>div>:last-child,.testen .zeilen{margin-bottom:0}
+.testen .zeilen li{padding-bottom:12px}
+.testen .zeilen li:last-child{padding-bottom:0;margin-bottom:0}
+.testen>.meta{margin:0;padding-top:24px;border-top:1px solid var(--rand);max-width:none}
+.plan{margin:28px 0 0}
+.plan div{display:grid;grid-template-columns:6em minmax(0,1fr) minmax(0,1fr);gap:4px clamp(16px,2.5vw,32px);padding:16px 0;border-top:1px solid var(--rand)}
+.plan dt{font-weight:700}
+.plan dd{margin:0}
+.plan .frage{color:var(--leise)}
+
 .placeholder{background:#f7efe1;color:#7a5a1e;font-weight:600;padding:0 4px;border-radius:4px}
 
 .fuss{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:12px 40px;padding:28px var(--seite);background:var(--ink);color:var(--weiss)}
@@ -134,6 +149,7 @@ figure img,.lernwoerter img,.probe img,.eltern img{border:1px solid var(--rand);
   .verzeichnis-mobil summary::after{content:"";width:10px;height:10px;margin:0 6px 6px;border:solid var(--ink);border-width:0 2px 2px 0;transform:rotate(45deg)}
   .verzeichnis-mobil[open] summary::after{transform:rotate(225deg);margin:6px 6px 0}
   .inhalt-liste a{padding:12px 0}
+  .testen section{grid-template-columns:minmax(0,1fr)}
 }
 
 /* Handy */
@@ -160,10 +176,21 @@ figure img,.lernwoerter img,.probe img,.eltern img{border:1px solid var(--rand);
   .text{hyphens:auto}
   .text h2{font-size:1.35rem;margin-top:2.3rem}
   .fuss{padding-block:32px}
+  .plan div{grid-template-columns:minmax(0,1fr)}
+  .testen .einstieg{font-size:1.1rem}
 }
 @media(max-width:560px){
   .faecher div{grid-template-columns:minmax(0,1fr)}
 }
 @media(max-width:350px){
   .kopf{flex-wrap:wrap;gap:0 16px}
+}
+
+/* Zum Ausdrucken, vor allem das Handout für Tester */
+@media print{
+  body{background:none;font-size:11pt}
+  .kopf nav,.fuss,.sprung{display:none}
+  .text{padding:0}
+  .plan div,.text li{break-inside:avoid}
+  .text h2,.text h3{break-after:avoid}
 }

@@ -132,6 +132,9 @@ figure img,.lernwoerter img,.probe img,.eltern img{border:1px solid var(--rand);
 .plan dt{font-weight:700}
 .plan dd{margin:0}
 .plan .frage{color:var(--leise)}
+.plan.wege{margin:12px 0 0}
+.wege div{grid-template-columns:9.5em minmax(0,1.4fr) minmax(0,1fr)}
+.testen section{scroll-margin-top:24px}
 
 .placeholder{background:#f7efe1;color:#7a5a1e;font-weight:600;padding:0 4px;border-radius:4px}
 
@@ -178,7 +181,7 @@ figure img,.lernwoerter img,.probe img,.eltern img{border:1px solid var(--rand);
   .text{hyphens:auto}
   .text h2{font-size:1.35rem;margin-top:2.3rem}
   .fuss{padding-block:32px}
-  .plan div{grid-template-columns:minmax(0,1fr)}
+  .plan div,.wege div{grid-template-columns:minmax(0,1fr)}
   .testen .einstieg{font-size:1.1rem}
 }
 @media(max-width:560px){

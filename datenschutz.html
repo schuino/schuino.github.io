@@ -27,9 +27,10 @@
     <section class="summary" aria-label="Kurzfassung">
       <h2>Das Wichtigste in Kürze (für Eltern)</h2>
       <ul>
-        <li><strong>Gespeichert auf dem Gerät, ohne eigene Server:</strong> Schuino speichert Lernstände, Profile, Einstellungen und eigene Lernwörter auf dem Gerät und betreibt keine eigenen Server. Eine Kopie verlässt das Gerät nur, wenn Sie selbst eine Sicherungsdatei oder einen PDF-Bericht weitergeben oder wenn die Android-Gerätesicherung eingeschaltet ist. Diese kann Lernstand und Profile ohne Kinder-PIN in Ihrem Google-Konto sichern (Abschnitt 6.2). Sie können sie in den Android-Einstellungen ausschalten.</li>
+        <li><strong>Gespeichert auf dem Gerät, ohne eigene Server:</strong> Schuino speichert Lernstände, Profile, Einstellungen und eigene Lernwörter auf dem Gerät und betreibt keine eigenen Server. Eine Kopie verlässt das Gerät nur, wenn Sie selbst eine Sicherungsdatei oder einen PDF-Bericht weitergeben, ein neues Gerät einrichten oder die automatische Sicherung nutzen (nächster Punkt).</li>
+        <li><strong>Neues Handy? Der Lernstand kommt mit:</strong> Schuino sichert ihn automatisch über das Google-Konto der Eltern, ohne Kinder-PIN. Voraussetzung ist, dass die Gerätesicherung von Android eingeschaltet ist. Wer das nicht möchte, schaltet es im Elternbereich ab (Abschnitt 6.2).</li>
         <li><strong>Keine Konten für Kinder:</strong> Keine E-Mail-Adresse, kein Klarname, kein Geburtsdatum, keine Google-Anmeldung.</li>
-        <li><strong>Keine Werbung, keine Tracker:</strong> Keine Werbenetzwerke, keine Analyse-Dienste, keine Crash-Tracker und keine Weitergabe an Dritte.</li>
+        <li><strong>Keine Werbung, keine Tracker:</strong> Keine Werbenetzwerke, keine Analyse-Dienste, keine Crash-Tracker. Wir erhalten keine Daten aus der App und geben deshalb auch keine weiter.</li>
         <li><strong>Mikrofon nur auf Wunsch:</strong> Der Mikrofonzugriff wird ausschließlich bei Englisch-Sprechaufgaben (Klasse 3–4) über die Spracherkennung des Geräts genutzt und kann jederzeit über „Später sprechen“ übersprungen werden. Schuino selbst speichert oder versendet keine Sprachaufnahmen; der Spracherkennungsdienst des Geräts kann dafür je nach Gerät das Internet nutzen.</li>
         <li><strong>Geschützter Elternbereich:</strong> Sicherungen, PDF-Übungsberichte, Profillöschung und Einstellungen liegen hinter einer zweistelligen Erwachsenen-Rechenaufgabe.</li>
       </ul>
@@ -66,7 +67,7 @@
     <ol>
       <li>
         <strong>Kinder-Profile:</strong> Frei wählbarer Spitzname (kein Klarname erforderlich), optionaler 4-stelliger Kinder-PIN,
-        eine zufällig erzeugte interne Profil-Kennung, gewählter Avatar, Klassenstufe (1–4),
+        zwei zufällig erzeugte interne Kennungen (Profil-ID und Sync-Code), Zeitpunkt der letzten Nutzung, gewählter Avatar, Klassenstufe (1–4),
         Bundesland (aktuell Bayern), Wochenziel, Silbenhilfe-/Wortarten-Einstellungen sowie die von Eltern festgelegte Themenauswahl
         (einschließlich „Stöbern erlauben“).
       </li>
@@ -89,8 +90,11 @@
         und Zählerstand des Pausen-Hinweises.
       </li>
       <li>
-        <strong>Lokale Löschmarken &amp; temporäre Dateien:</strong> Zufällige Profil-IDs gelöschter Kinder mit Löschzeitpunkt (lokale Löschmarken, ohne Namen und Lernstand), damit die Vorschau beim Laden einer Sicherungsdatei zeigen kann, dass ein gelöschtes Kind wiederhergestellt wird, sowie temporär erzeugte
-        PDF-Übungsberichte im App-Cache, sofern Eltern im Elternbereich einen Bericht erstellen.
+        <strong>Lokale Löschmarken &amp; temporäre Dateien:</strong> Zufällige Profil-IDs gelöschter Kinder mit Löschzeitpunkt (lokale Löschmarken, ohne Namen und Lernstand), damit die Vorschau beim Laden einer Sicherungsdatei zeigen kann, dass ein gelöschtes Kind wiederhergestellt wird, sowie
+        PDF-Übungsberichte im App-Cache, sofern Eltern im Elternbereich einen Bericht erstellen. Sie bleiben dort, bis Sie ein Profil löschen, den App-Cache leeren oder Android ihn aufräumt.
+      </li>
+      <li>
+        <strong>Interne Zweitkopie:</strong> Eine zweite Kopie von Profil (auch mit Kinder-PIN und Sync-Code), Lernstand, Lernverlauf, Lernwörtern und Proben-Plänen in den lokalen App-Einstellungen. Sie bleibt auf dem Gerät, ist von der Android-Sicherung ausgeschlossen und wird mit dem Profil gelöscht.
       </li>
     </ol>
     <p>
@@ -112,20 +116,26 @@
       <li>Schuino fragt die Mikrofon-Berechtigung ausschließlich dann ab, wenn ein Kind in Englisch-Sprechaufgaben (Klasse 3–4) aktiv auf das Mikrofon-Symbol tippt.</li>
       <li>Jede Sprechaufgabe lässt sich jederzeit über <strong>„Später sprechen“</strong> überspringen (dann entfällt nur der Bonus für eigenständig gelöste Einheiten); die Berechtigung ist für die übrige App nicht erforderlich.</li>
       <li>Für die Spracherkennung nutzt Schuino den im Android-Betriebssystem hinterlegten Spracherkennungsdienst (<code>SpeechRecognizer</code> / <code>RecognitionService</code>, Sprache Britisches Englisch <code>en-GB</code>).</li>
-      <li><strong>Schuino selbst zeichnet keine Audiodateien auf, speichert keine Sprachaufnahmen und sendet keine Audiodaten an eigene Server.</strong> Die App erhält vom System lediglich den erkannten Text im Arbeitsspeicher, um die Antwort direkt zu prüfen.</li>
+      <li><strong>Schuino selbst zeichnet keine Audiodateien auf, speichert keine Sprachaufnahmen und sendet keine Audiodaten an eigene Server.</strong> Die App erhält vom System nur den erkannten Text, um die Antwort direkt zu prüfen, und die Lautstärke für die Anzeige beim Zuhören. Beides bleibt im Arbeitsspeicher und wird nicht gespeichert.</li>
       <li><strong>Wichtiger Hinweis zur System-Spracherkennung:</strong> Je nach Android-Gerät, Betriebssystemversion und installierten Sprachpaketen verarbeitet der auf dem Gerät eingestellte Spracherkennungsdienst (in der Regel Google Speech Services) die Spracheingabe lokal auf dem Gerät oder über Server des jeweiligen Anbieters. Auf diese Verarbeitung durch das Betriebssystem bzw. den Anbieter des Spracherkennungsdienstes haben wir keinen Einfluss; es gelten dessen Datenschutzbestimmungen.</li>
     </ul>
 
-    <h3>5.2 Internet (<code>INTERNET</code>)</h3>
+    <h3>5.2 Internet</h3>
     <ul>
-      <li>Die Berechtigung <code>INTERNET</code> ist im App-Manifest ausschließlich deshalb enthalten, weil der Android-Spracherkennungsdienst bei Englisch-Sprechaufgaben unter Umständen eine Internetverbindung benötigt, falls auf dem Gerät kein Offline-Sprachpaket für Englisch installiert ist.</li>
-      <li>Schuino selbst baut <strong>keine</strong> eigenen Internetverbindungen zu Entwickler-Servern oder Drittanbietern auf.</li>
+      <li>Schuino selbst baut <strong>keine</strong> Internetverbindungen auf, weder zu uns noch zu anderen Anbietern.</li>
+      <li>Dienste Ihres Geräts, die Schuino aufruft, können eigene Verbindungen nutzen: die Spracherkennung (5.1), die Sprachausgabe (5.3), Ihre Tastatur (5.4) und die Gerätesicherung von Android (6.2). Die Links zu Datenschutzerklärung und Impressum im Elternbereich öffnen Ihren Browser.</li>
     </ul>
 
     <h3>5.3 Vorlesefunktion (Audio &amp; Text-to-Speech)</h3>
     <ul>
       <li>Standard-Aufgaben nutzen fest in der App enthaltene Audiodateien (vollständig offline) oder die im Android-Gerät integrierte Sprachausgabe (<code>TextToSpeech</code>). Schuino wählt dafür bevorzugt eine Offline-Stimme. Ist auf dem Gerät keine installiert, kann der Sprachausgabe-Dienst des Geräts Aufgabentexte über das Internet verarbeiten; es gelten die Bestimmungen seines Anbieters.</li>
-      <li><strong>Selbst eingegebene Lernwörter</strong> werden ausschließlich dann vorgelesen, wenn auf dem Gerät eine <strong>Offline-Stimme</strong> für Deutsch installiert ist. So wird technisch sichergestellt, dass selbst eingegebene Wörter das Gerät zum Vorlesen nicht verlassen.</li>
+      <li><strong>Selbst eingegebene Lernwörter</strong> werden ausschließlich dann vorgelesen, wenn auf dem Gerät eine <strong>Offline-Stimme</strong> für Deutsch installiert ist. Fehlt sie, bleibt es still und das Diktat ist nicht verfügbar. Selbst eingegebene Wörter gibt Schuino also nie an eine Stimme, die das Internet braucht.</li>
+    </ul>
+
+    <h3>5.4 Tastatur</h3>
+    <ul>
+      <li>Für Texteingaben (z.&nbsp;B. Spitzname, Lernwörter und englische Wörter) öffnet Schuino die Tastatur Ihres Geräts. Wie sie Eingaben verarbeitet, bestimmt ihr Anbieter. Das gilt auch, wenn Sie Lernwörter über das Mikrofon der Tastatur einsprechen; Schuino erhält dann nur den fertigen Text.</li>
+      <li>Beim Lernwörter-Diktat nutzt Schuino eigene Buchstabentasten.</li>
     </ul>
 
     <h2>6. Sicherungen, Gerätewechsel und PDF-Übungsberichte</h2>
@@ -134,16 +144,18 @@
     <h3>6.1 Sicherungsdatei („Sichern und übertragen“)</h3>
     <ul>
       <li>Im Elternbereich können Eltern eine Sicherungsdatei (JSON) über die Android-System-Dateiauswahl (Storage Access Framework) speichern und wieder laden: entweder mit allen Kindern („Alles sichern“) oder mit nur einem Kind, um es auf ein anderes Gerät zu übertragen („Ein Kind übertragen“).</li>
-      <li><strong>Inhalt der Datei:</strong> Spitznamen der Kinder, Klassenstufe, Bundesland, Avatar, Lernstand, Lernverlauf, Lernwörter-Listen, Proben-Pläne, Einstellungen und zufällige Profil-IDs; bei „Alles sichern“ außerdem Löschmarken gelöschter Profile und geräteweite Einstellungen. Eine Datei mit nur einem Kind enthält nichts über Geschwister. Die Datei ist nicht verschlüsselt; bewahren Sie sie deshalb an einem Ort auf, auf den nur Sie Zugriff haben.</li>
-      <li><strong>Ausdrücklich nicht enthalten:</strong> Kinder-PIN, E-Mail-Adresse oder Kaufstatus.</li>
+      <li><strong>Inhalt der Datei:</strong> Spitznamen der Kinder, Klassenstufe, Bundesland, Avatar, Lernstand, Lernverlauf, Lernwörter-Listen, Proben-Pläne, Einstellungen und zufällige Profil-IDs; dazu Löschmarken entfernter Listen und Pläne; bei „Alles sichern“ außerdem Löschmarken gelöschter Profile und geräteweite Einstellungen. Eine Datei mit nur einem Kind enthält nichts über Geschwister. Die Datei ist nicht verschlüsselt; bewahren Sie sie deshalb an einem Ort auf, auf den nur Sie Zugriff haben.</li>
+      <li><strong>Ausdrücklich nicht enthalten:</strong> Kinder-PIN, Sync-Code, E-Mail-Adresse oder Kaufstatus.</li>
       <li>Den Speicherort (z.&nbsp;B. lokal auf dem Gerät oder in einem selbst gewählten Cloud-Speicher wie Google Drive) wählen ausschließlich die Eltern. Schuino überträgt die Datei nicht an uns. Für die Speicherung am gewählten Ort gelten die Datenschutzbestimmungen des jeweiligen Anbieters.</li>
     </ul>
 
     <h3>6.2 Android-Auto-Backup und Geräte-zu-Geräte-Übertragung</h3>
     <ul>
-      <li>Sofern die automatische Gerätesicherung in den Android-Einstellungen Ihres Geräts aktiviert ist, nimmt Android Lernstand, Profile, Lernwörter, Proben-Pläne und Kind-Einstellungen (Fokus-Modus, Hintergrundklänge, Audio, Pausen-Hinweis) in die Gerätesicherung Ihres Google-Kontos bzw. die Geräte-zu-Geräte-Übertragung auf.</li>
-      <li>Vor jeder Sicherung erstellt Schuino dafür automatisch eine <strong>bereinigte Kopie der Datenbank</strong>, aus der die <strong>Kinder-PIN vollständig entfernt</strong> wird. Die Original-Datenbank, interne Zwischenspeicher, Löschmarken und Caches sind vom Android-Backup ausgeschlossen.</li>
-      <li>Sie können das Android-Backup jederzeit in den Einstellungen Ihres Android-Geräts (z.&nbsp;B. <em>Einstellungen &rarr; Google &rarr; Sicherung</em>) deaktivieren oder bestehende Sicherungen dort löschen.</li>
+      <li>Damit bei einem neuen oder verlorenen Gerät nichts verloren geht, ist die <strong>automatische Sicherung</strong> eingeschaltet. Ist auch die Gerätesicherung in den Android-Einstellungen Ihres Geräts aktiviert, nimmt Android Lernstand, Lernverlauf, Profile, Themenauswahl, Lernwörter, Proben-Pläne und Kind-Einstellungen (Fokus-Modus, Hintergrundklänge, Audio, Pausen-Hinweis samt Zählerstand) in die Gerätesicherung Ihres Google-Kontos auf. Für die Speicherung dort gelten die Datenschutzbestimmungen von Google.</li>
+      <li>Vor jeder Sicherung erstellt Schuino dafür automatisch eine <strong>bereinigte Kopie der Datenbank</strong>, aus der <strong>Kinder-PIN und Sync-Code entfernt</strong> werden. Löschmarken entfernter Lernwörter-Listen und Proben-Pläne stehen als leere Einträge mit in der Kopie. Die Original-Datenbank, die interne Zweitkopie, die Löschmarken gelöschter Kinder und Caches sind vom Android-Backup ausgeschlossen.</li>
+      <li><strong>Ausschalten:</strong> Im Elternbereich können Sie unter <em>Einstellungen → Sichern und übertragen</em> die „Automatische Sicherung“ jederzeit ausschalten. Danach sichert Schuino im Google-Konto nur noch, dass der Schalter aus ist. Diese Sicherung ersetzt die frühere Kopie bei der nächsten Gerätesicherung von Android, meist über Nacht im WLAN. Bis dahin, und solange die Gerätesicherung von Android ausgeschaltet ist, kann die frühere Kopie im Google-Konto bestehen bleiben. Kopien früherer Geräte verwalten Sie ebenfalls im Google-Konto.</li>
+      <li><strong>Direkte Übertragung beim Einrichten eines neuen Geräts:</strong> Dabei überträgt Android dieselben Daten von Gerät zu Gerät, ebenfalls ohne Kinder-PIN. Das starten Sie selbst; der Schalter gilt dafür ab Android 9 nicht. Auf Android 8 kann die App beides nicht unterscheiden: Ist der Schalter aus, wird dort auch bei der direkten Übertragung nur der Schalter übertragen.</li>
+      <li>Die Gerätesicherung für alle Apps verwalten Sie in den Einstellungen Ihres Android-Geräts (z. B. <em>Einstellungen → Google → Sicherung</em>).</li>
     </ul>
 
     <h3>6.3 PDF-Übungsbericht (Teilen und Drucken)</h3>
@@ -171,7 +183,7 @@
 
     <h2>9. Speicherdauer und Löschung</h2>
     <ul>
-      <li><strong>Einzelnes Kinder-Profil löschen:</strong> Im Elternbereich können Sie in der Verwaltung eines Profils unter <em>Profil löschen</em> jederzeit das Profil samt Lernstand, Lernverlauf, Lernwörtern, Proben-Plänen, lokalen Einstellungen und zwischengespeicherten PDF-Berichten vom Gerät löschen. Auf dem Gerät bleibt nur eine Löschmarke (zufällige Profil-ID und Zeitpunkt). Sicherungsdateien, die Sie selbst gespeichert haben, löschen Sie bitte am jeweiligen Speicherort.</li>
+      <li><strong>Einzelnes Kinder-Profil löschen:</strong> Im Elternbereich können Sie in der Verwaltung eines Profils unter <em>Profil löschen</em> jederzeit das Profil samt Lernstand, Lernverlauf, Lernwörtern, Proben-Plänen, lokalen Einstellungen und zwischengespeicherten PDF-Berichten vom Gerät löschen. Auf dem Gerät bleibt nur eine Löschmarke (zufällige Profil-ID und Zeitpunkt). Sicherungsdateien, die Sie selbst gespeichert haben, löschen Sie bitte am jeweiligen Speicherort. Aus der Gerätesicherung im Google-Konto verschwindet das Profil erst mit der nächsten Sicherung dieses Geräts.</li>
       <li><strong>Automatische Löschung des Lernverlaufs:</strong> Proben-Ergebnisse und tägliche Übungsaktivität, die älter als 366&nbsp;Tage sind, werden beim nächsten Öffnen der App automatisch gelöscht. Beides wird auch mit dem Profil gelöscht.</li>
       <li><strong>Vollständige Entfernung:</strong> Durch die Deinstallation der App werden alle lokal gespeicherten App-Daten vom Gerät entfernt. Sofern Android-Auto-Backup aktiv war, können Sie eine eventuell im Google-Konto vorhandene Gerätesicherung in den Android-/Google-Einstellungen löschen.</li>
     </ul>
@@ -215,7 +227,21 @@
   <a href="https://docs.github.com/de/site-policy/privacy-policies/github-general-privacy-statement">Datenschutzerklärung von GitHub</a>.
 </p>
 
-<h2>13. Teilnahme am App-Test</h2>
+<h2>13. Unser Instagram-Profil</h2>
+<p>
+  Diese Website verlinkt unser Profil bei Instagram. Sie bindet nichts von Instagram ein: Erst wenn Sie den Link öffnen,
+  verarbeitet Instagram Ihre Daten. Anbieter ist die Meta Platforms Ireland Limited, Merrion Road, Dublin 4, D04 X2K5,
+  Irland. Daten können dabei auch außerhalb der EU verarbeitet werden, vor allem in den USA.
+</p>
+<p>
+  Wenn Sie uns dort schreiben oder etwas kommentieren, sehen wir Ihren Profilnamen und den Inhalt und nutzen beides, um
+  Ihnen zu antworten. Instagram kann uns außerdem zusammengefasste Statistiken über unser Profil zeigen, aus denen wir
+  einzelne Personen nicht erkennen. Rechtsgrundlage ist unser berechtigtes Interesse, über Schuino zu informieren und
+  Fragen zu beantworten (Art.&nbsp;6 Abs.&nbsp;1 lit.&nbsp;f DSGVO). Mehr dazu:
+  <a href="https://privacycenter.instagram.com/policy">Datenschutzrichtlinie von Instagram</a>.
+</p>
+
+<h2>14. Teilnahme am App-Test</h2>
 <p>
   Wer Schuino vor der Veröffentlichung testen möchte, schickt uns die E-Mail-Adresse seines Google-Kontos. Wir tragen sie
   in der Google Play Console als Testzugang ein und nutzen sie nur für den Test. Rechtsgrundlage ist die Durchführung der
@@ -225,7 +251,7 @@
 </article>
   </main>
   <footer class="fuss">
-    <p>Schuino, die ruhige Lern-App für die Grundschule. Der Löwe und das Logo sind mit KI erstellt.</p>
+    <p>Schuino, die ruhige Lern-App für die Grundschule. Der Löwe, das Logo und viele Bilder in der App sind mit KI erstellt, die Vorlesestimme ist synthetisch.</p>
     <nav aria-label="Fußzeile">
       <a href="index.html">Start</a>
       <a href="impressum.html">Impressum</a>

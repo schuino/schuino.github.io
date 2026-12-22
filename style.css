@@ -34,6 +34,8 @@ nav a:hover{text-decoration:underline}
 .held-text{align-self:center;padding:clamp(40px,7vw,104px) clamp(24px,3vw,48px) clamp(40px,7vw,104px) var(--seite)}
 .held p{font-size:1.2rem;max-width:34em;margin:28px 0 0}
 .held .status{font-weight:700}
+.held .test-link{font-size:1.1rem;font-weight:600;margin-top:12px}
+.test-link a{display:inline-flex;align-items:center;min-height:48px}
 .held-bild{display:flex;align-items:flex-end;justify-content:center;padding:32px var(--seite) 0 24px;background:var(--himmel-hell)}
 .held-bild img{width:auto;max-height:min(70vh,620px)}
 .knopf{display:inline-flex;align-items:center;justify-content:center;min-height:52px;margin-top:24px;padding:12px 24px;

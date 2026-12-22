@@ -83,7 +83,7 @@ figure img,.lernwoerter img,.probe img,.eltern img{border:1px solid var(--rand);
 .daten-spalten{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:0 clamp(24px,6vw,96px);margin-top:20px}
 .daten a{color:var(--ink);font-weight:600}
 
-.text{hyphens:auto;overflow-wrap:anywhere;max-width:46em;margin:0 auto;padding:clamp(32px,6vw,64px) var(--seite)}
+.text{overflow-wrap:anywhere;max-width:46em;margin:0 auto;padding:clamp(32px,6vw,64px) var(--seite)}
 .text h1{line-height:1.15;font-size:clamp(1.8rem,4.6vw,2.6rem)}
 .text h2{font-size:1.35rem;letter-spacing:0;margin-top:2.2rem}
 .text h3{font-size:1.1rem;margin-top:1.5rem}
@@ -108,9 +108,10 @@ figure img,.lernwoerter img,.probe img,.eltern img{border:1px solid var(--rand);
   .fokus-text p{margin-top:20px}
   .vergleich{gap:12px}
   figure img{max-width:min(100%,420px)}
-  .eltern img{max-width:min(100%,378px)}
+  .eltern img{max-width:min(100%,420px)}
 }
 @media(max-width:560px){
+  .text{hyphens:auto}
   .faecher div{grid-template-columns:minmax(0,1fr)}
   .kopf{flex-wrap:wrap;gap:0 16px}
 }

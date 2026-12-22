@@ -7,13 +7,15 @@
   color-scheme:light;
   --himmel:#8cc6ea;--himmel-hell:#dceef9;--ink:#21435e;--sand:#e8d5b5;
   --warm:#fbfbf9;--weiss:#fff;--eis:#f4f9fc;--leise:#5c6b80;--rand:#e2ebf2;--link:#2e6c96;
-  --seite:max(5vw,20px);
+  --breite:1200px;
+  /* Seitenrand: hält den Inhalt auch auf sehr breiten Bildschirmen zusammen, Flächen laufen bis zum Rand */
+  --seite:max(5vw,20px,(100vw - var(--breite))/2);
 }
 *{box-sizing:border-box;min-width:0}
 body{margin:0;background:var(--warm);color:var(--ink);font:400 17px/1.6 "Plus Jakarta Sans",system-ui,sans-serif}
 img{max-width:100%;height:auto;display:block}
 h1,h2,h3{line-height:1.15;margin:0;text-wrap:balance;overflow-wrap:break-word}
-h1{font-size:clamp(2.3rem,6.2vw,5.4rem);line-height:1.04;font-weight:700;letter-spacing:-.02em}
+h1{font-size:clamp(2.3rem,5.6vw,4.9rem);line-height:1.04;font-weight:700;letter-spacing:-.02em}
 h2{font-size:clamp(1.8rem,3.8vw,3rem);font-weight:700;letter-spacing:-.02em}
 h3{font-size:1.3rem;font-weight:700}
 ::selection{background:var(--himmel);color:var(--ink)}
@@ -28,11 +30,11 @@ nav{display:flex;flex-wrap:wrap;gap:4px 20px}
 nav a{display:inline-flex;align-items:center;min-height:48px;color:var(--ink);font-weight:600;text-decoration:none}
 nav a:hover{text-decoration:underline}
 
-.held{display:grid;grid-template-columns:minmax(0,1.5fr) minmax(0,1fr);border-bottom:1px solid var(--rand)}
-.held-text{align-self:center;padding:clamp(40px,7vw,104px) clamp(24px,4vw,64px) clamp(40px,7vw,104px) var(--seite)}
+.held{display:grid;grid-template-columns:minmax(0,1fr) calc(var(--seite) + min(34vw,470px));border-bottom:1px solid var(--rand)}
+.held-text{align-self:center;padding:clamp(40px,7vw,104px) clamp(24px,3vw,48px) clamp(40px,7vw,104px) var(--seite)}
 .held p{font-size:1.2rem;max-width:34em;margin:28px 0 0}
 .held .status{font-weight:700}
-.held-bild{display:flex;align-items:flex-end;justify-content:center;padding:32px 24px 0;background:var(--himmel-hell)}
+.held-bild{display:flex;align-items:flex-end;justify-content:center;padding:32px var(--seite) 0 24px;background:var(--himmel-hell)}
 .held-bild img{width:auto;max-height:min(70vh,620px)}
 .knopf{display:inline-flex;align-items:center;justify-content:center;min-height:52px;margin-top:24px;padding:12px 24px;
   border-radius:12px;background:var(--ink);color:var(--weiss);font-weight:600;text-decoration:none;transition:background-color .15s}
@@ -46,7 +48,8 @@ figcaption{margin-top:10px;color:var(--leise)}
 /* Echte Bildschirme aus der App, nur mit Haarlinie eingefasst */
 figure img,.lernwoerter img,.probe img,.eltern img{border:1px solid var(--rand);border-radius:16px}
 
-.aufgabe{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,460px);gap:clamp(32px,8vw,128px);align-items:start}
+.aufgabe{display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,1fr);gap:clamp(32px,7vw,96px);align-items:center}
+.aufgabe figure{max-width:460px;width:100%;justify-self:end}
 
 .faecher{margin:clamp(28px,4vw,56px) 0 0}
 .faecher div{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.6fr);gap:4px clamp(24px,5vw,80px);align-items:baseline;padding:clamp(18px,2.4vw,32px) 0;border-top:1px solid var(--rand)}
@@ -59,12 +62,11 @@ figure img,.lernwoerter img,.probe img,.eltern img{border:1px solid var(--rand);
 .karte img{order:-1;width:100%;max-width:680px;justify-self:center}
 .karte+.band{border-top:0}
 
-.fehler{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,400px);gap:clamp(32px,8vw,128px);align-items:center}
-.fehler figure{order:1}
+.fehler{display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,1fr);gap:clamp(32px,8vw,128px);align-items:center}
+.fehler figure{order:1;width:100%;max-width:420px;justify-self:end}
 
-.fokus-text{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:0 clamp(24px,6vw,96px);align-items:end}
-.fokus-text p{margin:0}
-.vergleich{display:grid;grid-template-columns:repeat(2,minmax(0,460px));justify-content:space-between;gap:clamp(16px,4vw,64px);margin-top:clamp(32px,5vw,72px)}
+.fokus{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,2fr);gap:clamp(32px,5vw,72px);align-items:center}
+.vergleich{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:clamp(16px,2.5vw,32px)}
 
 .lernwoerter{display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,1fr);gap:clamp(24px,4vw,56px) clamp(24px,6vw,96px);align-items:center}
 .lernwoerter h2{grid-column:1/-1;font-size:clamp(2.1rem,6.4vw,5rem)}
@@ -73,7 +75,8 @@ figure img,.lernwoerter img,.probe img,.eltern img{border:1px solid var(--rand);
 .probe{display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,1fr);gap:clamp(24px,6vw,96px);align-items:center}
 .probe img{border:0}
 
-.eltern{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,420px);gap:clamp(32px,8vw,128px);align-items:start}
+.eltern{display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,1fr);gap:clamp(32px,8vw,128px);align-items:start}
+.eltern img{width:100%;max-width:420px;justify-self:end}
 .liste{list-style:none;padding:0;margin:28px 0 0;max-width:40em;font-size:1.1rem}
 .liste li{padding:16px 0;border-top:1px solid var(--rand)}
 .liste li:last-child{border-bottom:1px solid var(--rand)}
@@ -83,17 +86,36 @@ figure img,.lernwoerter img,.probe img,.eltern img{border:1px solid var(--rand);
 .daten-spalten{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:0 clamp(24px,6vw,96px);margin-top:20px}
 .daten a{color:var(--ink);font-weight:600}
 
-.text{overflow-wrap:anywhere;max-width:46em;margin:0 auto;padding:clamp(32px,6vw,64px) var(--seite)}
-.text h1{line-height:1.15;font-size:clamp(1.8rem,4.6vw,2.6rem)}
-.text h2{font-size:1.35rem;letter-spacing:0;margin-top:2.2rem}
-.text h3{font-size:1.1rem;margin-top:1.5rem}
-.text li{margin-bottom:.45rem}
-.text address{font-style:normal}
+/* Impressum und Datenschutz */
+.text{overflow-wrap:break-word;padding:clamp(32px,5vw,72px) var(--seite) clamp(48px,7vw,96px)}
+.text h1{font-size:clamp(1.9rem,4.2vw,3.4rem);line-height:1.1}
+.text h2{font-size:1.5rem;letter-spacing:0;margin-top:2.8rem;scroll-margin-top:24px}
+.text h3{font-size:1.15rem;margin-top:1.7rem}
+.text p,.text ul,.text ol{max-width:44em}
+.text li{margin-bottom:.5rem}
+.text ul,.text ol{padding-left:1.3rem}
+.text address{font-style:normal;margin-top:1rem}
 .text a,.text code{overflow-wrap:anywhere}
 .text .meta{color:var(--leise)}
-.summary{background:var(--himmel-hell);border-radius:16px;padding:20px 24px;margin:1.5rem 0}
-.summary h2{margin-top:0}
-.text ul{padding-left:1.3rem}
+
+.summary{background:var(--himmel-hell);border-radius:16px;padding:clamp(20px,3vw,40px);margin:clamp(24px,3vw,40px) 0}
+.text .summary h2{margin:0}
+.text .summary ul{list-style:none;padding:0;margin:20px 0 0;max-width:none;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:0 clamp(24px,4vw,56px)}
+.summary li{padding:14px 0;margin:0;border-top:1px solid #21435e33}
+.summary strong{display:block}
+
+.kapitel{display:grid;grid-template-columns:260px minmax(0,1fr);gap:clamp(32px,6vw,88px);align-items:start;margin-top:clamp(32px,4vw,56px)}
+.kapitel>div>h2:first-child{margin-top:0}
+.verzeichnis{position:sticky;top:24px;max-height:calc(100vh - 48px);overflow:auto;padding:2px;font-size:1rem}
+.verzeichnis p{margin:0 0 8px;font-weight:700}
+.inhalt-liste{display:block}
+.inhalt-liste a{display:block;padding:8px 0;border-top:1px solid var(--rand);line-height:1.35;color:var(--ink);font-weight:400;text-decoration:none}
+.inhalt-liste a:hover{color:var(--link);text-decoration:underline}
+.verzeichnis-mobil{display:none}
+
+.spalten{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:0 clamp(32px,6vw,88px);margin-top:16px;border-top:1px solid var(--rand)}
+.spalten h2{margin-top:2rem}
+
 .placeholder{background:#f7efe1;color:#7a5a1e;font-weight:600;padding:0 4px;border-radius:4px}
 
 .fuss{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:12px 40px;padding:28px var(--seite);background:var(--ink);color:var(--weiss)}
@@ -101,17 +123,47 @@ figure img,.lernwoerter img,.probe img,.eltern img{border:1px solid var(--rand);
 .fuss a{color:var(--weiss)}
 .fuss :focus-visible{outline-color:var(--himmel)}
 
-@media(max-width:760px){
-  .held,.aufgabe,.karte,.fehler,.fokus-text,.lernwoerter,.probe,.eltern,.daten-spalten{grid-template-columns:minmax(0,1fr)}
-  .held-text{padding:36px var(--seite) 32px}
-  .held-bild img{max-height:320px}
-  .fokus-text p{margin-top:20px}
-  .vergleich{gap:12px}
-  figure img{max-width:min(100%,420px)}
-  .eltern img{max-width:min(100%,420px)}
+/* Tablet */
+@media(max-width:1000px){
+  .fokus{grid-template-columns:minmax(0,1fr)}
+  .kapitel{grid-template-columns:minmax(0,1fr);margin-top:0}
+  .verzeichnis{display:none}
+  .verzeichnis-mobil{display:block;margin:24px 0 40px;border-block:1px solid var(--rand)}
+  .verzeichnis-mobil summary{min-height:56px;display:flex;align-items:center;justify-content:space-between;font-weight:700;cursor:pointer;list-style:none}
+  .verzeichnis-mobil summary::-webkit-details-marker{display:none}
+  .verzeichnis-mobil summary::after{content:"";width:10px;height:10px;margin:0 6px 6px;border:solid var(--ink);border-width:0 2px 2px 0;transform:rotate(45deg)}
+  .verzeichnis-mobil[open] summary::after{transform:rotate(225deg);margin:6px 6px 0}
+  .inhalt-liste a{padding:12px 0}
+}
+
+/* Handy */
+@media(max-width:700px){
+  .held,.aufgabe,.karte,.fehler,.lernwoerter,.probe,.eltern,.daten-spalten,.spalten,.text .summary ul{grid-template-columns:minmax(0,1fr)}
+  .kopf{padding-block:6px}
+  .kopf img{height:44px}
+  nav{gap:0 18px}
+  .held-text{padding:32px var(--seite)}
+  .held p{font-size:1.1rem;margin-top:18px}
+  .held-bild{padding:24px var(--seite) 0}
+  .held-bild img{max-height:300px}
+  .knopf{width:100%}
+  .band,.daten{padding-block:52px}
+  .band p,.karte p,.daten p,.faecher dd,.liste{font-size:1.0625rem}
+  .aufgabe,.karte,.fehler,.lernwoerter,.probe,.eltern{gap:28px}
+  /* Text zuerst, dann das passende Bild über die ganze Breite */
+  .aufgabe figure,.fehler figure,.karte img,.eltern img{max-width:460px;justify-self:start}
+  .karte img{order:1}
+  .lernwoerter img{order:1}
+  /* Beide Ansichten lesbar groß: seitlich wischen */
+  .vergleich{display:flex;gap:14px;overflow-x:auto;scroll-snap-type:x mandatory;margin-inline:calc(-1*var(--seite));padding:2px var(--seite) 10px;scroll-padding-inline:var(--seite)}
+  .vergleich figure{flex:0 0 82%;scroll-snap-align:start}
+  .text{hyphens:auto}
+  .text h2{font-size:1.35rem;margin-top:2.3rem}
+  .fuss{padding-block:32px}
 }
 @media(max-width:560px){
-  .text{hyphens:auto}
   .faecher div{grid-template-columns:minmax(0,1fr)}
+}
+@media(max-width:350px){
   .kopf{flex-wrap:wrap;gap:0 16px}
 }

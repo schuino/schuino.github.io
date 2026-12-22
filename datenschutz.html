@@ -93,9 +93,6 @@
         <strong>Lokale Löschmarken &amp; temporäre Dateien:</strong> Zufällige Profil-IDs gelöschter Kinder mit Löschzeitpunkt (lokale Löschmarken, ohne Namen und Lernstand), damit die Vorschau beim Laden einer Sicherungsdatei zeigen kann, dass ein gelöschtes Kind wiederhergestellt wird, sowie
         PDF-Übungsberichte im App-Cache, sofern Eltern im Elternbereich einen Bericht erstellen. Sie bleiben dort, bis Sie ein Profil löschen, den App-Cache leeren oder Android ihn aufräumt.
       </li>
-      <li>
-        <strong>Interne Zweitkopie:</strong> Eine zweite Kopie von Profil (auch mit Kinder-PIN und Sync-Code), Lernstand, Lernverlauf, Lernwörtern und Proben-Plänen in den lokalen App-Einstellungen. Sie bleibt auf dem Gerät, ist von der Android-Sicherung ausgeschlossen und wird mit dem Profil gelöscht.
-      </li>
     </ol>
     <p>
       <strong>Rechtsgrundlage:</strong> Die lokale Speicherung erfolgt zur Bereitstellung der von Ihnen gewünschten App-Funktionen
@@ -152,7 +149,7 @@
     <h3>6.2 Android-Auto-Backup und Geräte-zu-Geräte-Übertragung</h3>
     <ul>
       <li>Damit bei einem neuen oder verlorenen Gerät nichts verloren geht, ist die <strong>automatische Sicherung</strong> eingeschaltet. Ist auch die Gerätesicherung in den Android-Einstellungen Ihres Geräts aktiviert, nimmt Android Lernstand, Lernverlauf, Profile, Themenauswahl, Lernwörter, Proben-Pläne und Kind-Einstellungen (Fokus-Modus, Hintergrundklänge, Audio, Pausen-Hinweis samt Zählerstand) in die Gerätesicherung Ihres Google-Kontos auf. Für die Speicherung dort gelten die Datenschutzbestimmungen von Google.</li>
-      <li>Vor jeder Sicherung erstellt Schuino dafür automatisch eine <strong>bereinigte Kopie der Datenbank</strong>, aus der <strong>Kinder-PIN und Sync-Code entfernt</strong> werden. Löschmarken entfernter Lernwörter-Listen und Proben-Pläne stehen als leere Einträge mit in der Kopie. Die Original-Datenbank, die interne Zweitkopie, die Löschmarken gelöschter Kinder und Caches sind vom Android-Backup ausgeschlossen.</li>
+      <li>Vor jeder Sicherung erstellt Schuino dafür automatisch eine <strong>bereinigte Kopie der Datenbank</strong>, aus der <strong>Kinder-PIN und Sync-Code entfernt</strong> werden. Löschmarken entfernter Lernwörter-Listen und Proben-Pläne stehen als leere Einträge mit in der Kopie. Die Original-Datenbank, die Löschmarken gelöschter Kinder und Caches sind vom Android-Backup ausgeschlossen.</li>
       <li><strong>Ausschalten:</strong> Im Elternbereich können Sie unter <em>Einstellungen → Sichern und übertragen</em> die „Automatische Sicherung“ jederzeit ausschalten. Danach sichert Schuino im Google-Konto nur noch, dass der Schalter aus ist. Diese Sicherung ersetzt die frühere Kopie bei der nächsten Gerätesicherung von Android, meist über Nacht im WLAN. Bis dahin, und solange die Gerätesicherung von Android ausgeschaltet ist, kann die frühere Kopie im Google-Konto bestehen bleiben. Kopien früherer Geräte verwalten Sie ebenfalls im Google-Konto.</li>
       <li><strong>Direkte Übertragung beim Einrichten eines neuen Geräts:</strong> Dabei überträgt Android dieselben Daten von Gerät zu Gerät, ebenfalls ohne Kinder-PIN. Das starten Sie selbst; der Schalter gilt dafür ab Android 9 nicht. Auf Android 8 kann die App beides nicht unterscheiden: Ist der Schalter aus, wird dort auch bei der direkten Übertragung nur der Schalter übertragen.</li>
       <li>Die Gerätesicherung für alle Apps verwalten Sie in den Einstellungen Ihres Android-Geräts (z. B. <em>Einstellungen → Google → Sicherung</em>).</li>

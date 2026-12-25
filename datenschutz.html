@@ -115,6 +115,7 @@
       <li>Für die Spracherkennung nutzt Schuino den im Android-Betriebssystem hinterlegten Spracherkennungsdienst (<code>SpeechRecognizer</code> / <code>RecognitionService</code>, Sprache Britisches Englisch <code>en-GB</code>).</li>
       <li><strong>Schuino selbst zeichnet keine Audiodateien auf, speichert keine Sprachaufnahmen und sendet keine Audiodaten an eigene Server.</strong> Die App erhält vom System nur den erkannten Text, um die Antwort direkt zu prüfen, und die Lautstärke für die Anzeige beim Zuhören. Beides bleibt im Arbeitsspeicher und wird nicht gespeichert.</li>
       <li><strong>Wichtiger Hinweis zur System-Spracherkennung:</strong> Je nach Android-Gerät, Betriebssystemversion und installierten Sprachpaketen verarbeitet der auf dem Gerät eingestellte Spracherkennungsdienst (in der Regel Google Speech Services) die Spracheingabe lokal auf dem Gerät oder über Server des jeweiligen Anbieters. Auf diese Verarbeitung durch das Betriebssystem bzw. den Anbieter des Spracherkennungsdienstes haben wir keinen Einfluss; es gelten dessen Datenschutzbestimmungen.</li>
+      <li><strong>Sprachpaket laden:</strong> Fehlt dem Gerät das Sprachpaket für Englisch, bietet Schuino ab Android 13 an, es zu laden. Erst nach dem Tippen auf „Sprachpaket laden“ bittet Schuino den Spracherkennungsdienst des Geräts darum. Den Download führt dieser Dienst aus, nicht Schuino.</li>
     </ul>
 
     <h3>5.2 Internet</h3>

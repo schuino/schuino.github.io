@@ -32,7 +32,7 @@
         <li><strong>Keine Konten für Kinder:</strong> Keine E-Mail-Adresse, kein Klarname, kein Geburtsdatum, keine Google-Anmeldung.</li>
         <li><strong>Keine Werbung, keine Tracker:</strong> Keine Werbenetzwerke, keine Analyse-Dienste, keine Crash-Tracker. Wir erhalten keine Daten aus der App und geben deshalb auch keine weiter.</li>
         <li><strong>Mikrofon nur auf Wunsch:</strong> Der Mikrofonzugriff wird ausschließlich bei Englisch-Sprechaufgaben (Klasse 3–4) über die Spracherkennung des Geräts genutzt und kann jederzeit über „Später sprechen“ übersprungen werden. Schuino selbst speichert oder versendet keine Sprachaufnahmen. Eine Spracherkennung über das Internet nutzt Schuino erst, wenn Sie sie im Elternbereich unter <em>Einstellungen → Englisch sprechen</em> einschalten. Vor Android 12 und auf Geräten ohne eigene Erkennung kann der Dienst des Geräts trotzdem das Internet nutzen.</li>
-        <li><strong>Geschützter Elternbereich:</strong> Sicherungen, PDF-Übungsberichte, Profillöschung und Einstellungen liegen hinter einer zweistelligen Erwachsenen-Rechenaufgabe.</li>
+        <li><strong>Geschützter Elternbereich:</strong> Sicherungen, PDF-Übungsberichte, Profillöschung und Einstellungen liegen hinter einer zweistelligen Erwachsenen-Rechenaufgabe oder einer selbst gewählten Eltern-PIN.</li>
       </ul>
     </section>
 
@@ -55,7 +55,7 @@
       <li>Kinder melden sich niemals mit E-Mail-Adresse oder Passwort an.</li>
       <li>Es werden keine Klarnamen, Wohnorte, Fotos oder sonstige personenbezogene Stammdaten abgefragt.</li>
       <li>Es gibt keine Werbung, keine Analyse- oder Tracking-SDKs, keine Social-Media-Funktionen und keine externen Links im Kinderbereich.</li>
-      <li>Alle Verwaltungs-, Export- und Sicherungsfunktionen befinden sich im geschützten <strong>Elternbereich</strong> hinter einer zweistelligen Rechenaufgabe.</li>
+      <li>Alle Verwaltungs-, Export- und Sicherungsfunktionen befinden sich im geschützten <strong>Elternbereich</strong> hinter einer zweistelligen Rechenaufgabe oder einer selbst gewählten Eltern-PIN.</li>
     </ul>
 
     <h2 id="abschnitt-3">3. Welche Daten speichert die App lokal auf dem Gerät?</h2>
@@ -87,7 +87,8 @@
       </li>
       <li>
         <strong>App- und Kind-Einstellungen:</strong> Fokus-Modus, Hintergrundklänge, Ton- und Vorleseeinstellungen sowie Einstellungen
-        und Zählerstand des Pausen-Hinweises.
+        und Zählerstand des Pausen-Hinweises. Dazu eine optionale Eltern-PIN, nur als nicht lesbarer Prüfwert, samt Zahl der Fehlversuche.
+        Sie bleibt auf diesem Gerät und ist in keiner Sicherung enthalten.
       </li>
       <li>
         <strong>Lokale Löschmarken &amp; temporäre Dateien:</strong> Zufällige Profil-IDs gelöschter Kinder mit Löschzeitpunkt (lokale Löschmarken, ohne Namen und Lernstand), damit die Vorschau beim Laden einer Sicherungsdatei zeigen kann, dass ein gelöschtes Kind wiederhergestellt wird, sowie
@@ -149,7 +150,7 @@
     <ul>
       <li>Im Elternbereich können Eltern eine Sicherungsdatei (JSON) über die Android-System-Dateiauswahl (Storage Access Framework) speichern und wieder laden: entweder mit allen Kindern („Alles sichern“) oder mit nur einem Kind, um es auf ein anderes Gerät zu übertragen („Ein Kind übertragen“).</li>
       <li><strong>Inhalt der Datei:</strong> Spitznamen der Kinder, Klassenstufe, Bundesland, Avatar, Lernstand, Lernverlauf, Lernwörter-Listen, Proben-Pläne, Einstellungen und zufällige Profil-IDs; dazu Löschmarken entfernter Listen und Pläne; bei „Alles sichern“ außerdem Löschmarken gelöschter Profile und geräteweite Einstellungen. Eine Datei mit nur einem Kind enthält nichts über Geschwister. Die Datei ist nicht verschlüsselt; bewahren Sie sie deshalb an einem Ort auf, auf den nur Sie Zugriff haben.</li>
-      <li><strong>Ausdrücklich nicht enthalten:</strong> Kinder-PIN, Sync-Code, E-Mail-Adresse oder Kaufstatus.</li>
+      <li><strong>Ausdrücklich nicht enthalten:</strong> Kinder-PIN, Eltern-PIN, Sync-Code, E-Mail-Adresse oder Kaufstatus.</li>
       <li>Den Speicherort (z.&nbsp;B. lokal auf dem Gerät oder in einem selbst gewählten Cloud-Speicher wie Google Drive) wählen ausschließlich die Eltern. Schuino überträgt die Datei nicht an uns. Für die Speicherung am gewählten Ort gelten die Datenschutzbestimmungen des jeweiligen Anbieters.</li>
     </ul>
 

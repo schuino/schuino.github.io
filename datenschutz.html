@@ -87,7 +87,8 @@
       </li>
       <li>
         <strong>Proben-Pläne:</strong> Von Eltern angelegter Übungsplan für eine Probe (Fach, Klasse, Themen, Tag der Probe,
-        Übungsschritte pro Tag und deren Stand) sowie lokale Löschmarken für entfernte Pläne.
+        Übungsschritte pro Tag und deren Stand, Zeitpunkt der kurzen Übungsprobe). Nach der Probe können Eltern je Bereich
+        „Lief gut“ oder „Schwierig“ antippen; nach einer Note fragt Schuino nicht. Dazu kommen lokale Löschmarken für entfernte Pläne.
       </li>
       <li>
         <strong>App- und Kind-Einstellungen:</strong> Fokus-Modus, Hintergrundklänge, Ton- und Vorleseeinstellungen sowie Einstellungen
@@ -145,6 +146,14 @@
     <h3>5.5 Kauf über Google Play (<code>com.android.vending.BILLING</code>), ausgeschaltet</h3>
     <ul>
       <li>In der App ist die Schnittstelle zu Google Play für einen späteren einmaligen Kauf vorbereitet. Deshalb nennt Android diese Berechtigung. In der aktuellen Version ist der Kauf <strong>ausgeschaltet</strong>: Es gibt nichts zu kaufen, und Schuino fragt bei Google Play nichts ab.</li>
+    </ul>
+
+    <h3>5.6 Erinnerungen an Proben (<code>POST_NOTIFICATIONS</code>, <code>RECEIVE_BOOT_COMPLETED</code>), optional</h3>
+    <ul>
+      <li>In den Testversionen können Eltern im Probenkalender für jedes Kind Erinnerungen einschalten: an offene Übungen für eine Probe und am Abend vor der Probe. <strong>Anfangs sind sie aus.</strong> Erst beim Einschalten bittet Schuino ab Android 13 um die Erlaubnis für Benachrichtigungen.</li>
+      <li>Die Erinnerungen entstehen auf dem Gerät, ohne Server und ohne Internet. In der Nachricht stehen der Spitzname des Kindes und das Fach der Probe. Verbirgt Ihr Gerät private Inhalte, zeigt der Sperrbildschirm nur „Nachricht von Schuino“.</li>
+      <li>Nach einem Neustart des Geräts plant Schuino die Erinnerungen neu. Nur dafür startet die App kurz im Hintergrund.</li>
+      <li>Ausschalten können Sie die Erinnerungen jederzeit im Probenkalender oder in den Android-Einstellungen.</li>
     </ul>
 
     <h2 id="abschnitt-6">6. Sicherungen, Gerätewechsel und PDF-Übungsberichte</h2>
